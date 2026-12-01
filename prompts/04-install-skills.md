@@ -14,7 +14,7 @@ Record each source repo and commit in .claude/SKILLS-SOURCES.md, commit, and sho
 me how to check the skills loaded.
 ```
 
-Optional, on your Mac: **one** coding method, `superpowers@claude-plugins-official`, plus `ponytail@ponytail` for short code. ECC, mattpocock-skills and andrej-karpathy-skills do the same job as superpowers; pick one of them *instead*, never several. See [Why I don't stack coding-style plugins](../SKILLS.md#why-i-dont-stack-coding-style-plugins).
+Optional, on your own computer (Mac or Windows): **one** coding method, `superpowers@claude-plugins-official`, plus `ponytail@ponytail` for short code. ECC, mattpocock-skills and andrej-karpathy-skills do the same job as superpowers; pick one of them *instead*, never several. See [Why I don't stack coding-style plugins](../SKILLS.md#why-i-dont-stack-coding-style-plugins).
 
 Optional, for app projects: `expo@claude-plugins-official`, and `app-map` / `app-release` from glebis/claude-skills.
 

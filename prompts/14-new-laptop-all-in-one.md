@@ -1,13 +1,13 @@
 # 14 · New laptop: install everything at once
 
-Moving to a new Mac, or starting fresh? Paste this into **Claude Code on the new Mac** (the
-desktop app's Code tab, or `claude` in Terminal). It installs the tools, skills and plugins from
+Moving to a new Mac or Windows PC, or starting fresh? Paste this into **Claude Code on the new computer** (the
+desktop app's Code tab, or `claude` in Terminal or PowerShell). It installs the tools, skills and plugins from
 this guide in one pass, checks each one, and ends with a short list of the steps only you can do
 (sign-ins, connectors, browser extensions). It's safe to run twice: anything already installed is
 skipped.
 
 ```text
-Set up this Mac with my AI co-pilot setup in one pass, using
+Set up this computer (Mac or Windows) with my AI co-pilot setup in one pass, using
 https://github.com/artur115/ai-copilot-setup (read README.md, SKILLS.md and prompts/01-18 first).
 
 RULES
@@ -18,15 +18,28 @@ RULES
 - Install nothing paid and sign up for nothing.
 - Ask before each OPTIONAL item; install the CORE items after my "go".
 - Check every install with a version or list command. At the end show a table:
-  item | version | installed / already there / skipped / failed, with the chip, macOS
-  version and path (A or B) on top.
+  item | version | installed / already there / skipped / failed, with the OS, version,
+  chip and path (A, B or C) on top.
 - If something fails: one line on why, skip it, continue.
 - The /plugin lines are slash commands. Run each one in Terminal as `claude plugin ...` (for
   example `claude plugin marketplace add artur115/ai-copilot-setup`) if this Claude Code has
   that command; otherwise give me the exact lines to type into Claude Code myself.
 
-0. CHECK THIS MAC FIRST, changing nothing. Run these and show me a table
-   (chip, macOS version, memory, free disk, Rosetta):
+0. CHECK THIS COMPUTER FIRST, changing nothing.
+   Windows (PowerShell, or $env:OS is Windows_NT): skip the Mac commands below. Run these
+   and show me a table (Windows version and build, chip, memory, free disk, winget, git):
+     (Get-CimInstance Win32_OperatingSystem) | Select-Object Caption, Version, BuildNumber
+     $env:PROCESSOR_ARCHITECTURE               # AMD64 = x64 PC, ARM64 = ARM PC
+     [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB)
+     Get-PSDrive C
+     winget --version; git --version
+   - Build lower than 17763 (older than Windows 10 version 1809): stop. Claude Code needs
+     Windows 10 1809 or newer. Tell me to run Windows Update; if this PC can't update, I use
+     Claude in the browser (claude.ai and claude.ai/code) instead of installing anything.
+   - Otherwise: PATH C (Windows). For every Mac-only step in this kit (caffeinate, cron,
+     Keychain, ~/.zprofile, Chrome's path), use the Windows version from INSTALL.md
+     "Windows PCs".
+   Mac: run these and show me a table (chip, macOS version, memory, free disk, Rosetta):
      uname -m                                  # arm64 = Apple chip, x86_64 = Intel
      sysctl -n machdep.cpu.brand_string        # "Apple M..." or "Intel(R) Core(TM) ..."
      sysctl -n sysctl.proc_translated          # 1 = Terminal runs under Rosetta; missing/0 = no
@@ -57,7 +70,18 @@ CORE: TOOLS
        - GitHub CLI, the macOS installer from cli.github.com             -> gh --version
      If I insist on Homebrew anyway, warn me about the above first (on Intel it installs
      to /usr/local).
-2. Check the tools: git --version, node -v, python3.13 --version, pipx --version, gh --version.
+   PATH C, Windows PC (x64 or ARM64): winget, one package per command:
+       winget install -e --id Git.Git
+       winget install -e --id OpenJS.NodeJS.LTS
+       winget install -e --id Python.Python.3.13
+       winget install -e --id GitHub.cli
+     Close and reopen PowerShell, then: py -3.13 -m pip install --user pipx;
+     py -3.13 -m pipx ensurepath; reopen PowerShell once more. Check: git --version,
+     node -v, py -3.13 --version, pipx --version, gh --version. No winget? Give me the
+     official installers instead (git-scm.com, nodejs.org, python.org with "Add python.exe
+     to PATH" ticked, cli.github.com) and wait while I run each one.
+2. Check the tools: git --version, node -v, python3.13 --version (Windows: py -3.13 --version),
+   pipx --version, gh --version.
 3. Claude Code CLI with the official installer from the Claude Code docs.
 
 CORE: SKILLS AND PLUGINS (in Claude Code)
@@ -106,8 +130,8 @@ THEN GIVE ME
   extension (prompts/11); the Simplify extension (prompts/10); turning on the built-in skills I
   use in the Claude app's settings (docs, xlsx, pptx, pdf, google-workspace, deep-research,
   skill-creator); and anything that failed.
-- Moving from an old Mac? List what git doesn't carry and how to copy it safely (AirDrop or an
-  encrypted disk, never email or chat): every .env file in my repos, Sellbird's .env,
+- Moving from an old computer (Mac or Windows)? List what git doesn't carry and how to copy it
+  safely (AirDrop, or an encrypted USB drive, never email or chat): every .env file in my repos, Sellbird's .env,
   sellbird.local.yaml and data/ folder (its do-not-email list must not be lost), and my
   SETUP-CHECKLIST.md if it isn't committed. Plugins live per Mac, so they're reinstalled above,
   not copied.

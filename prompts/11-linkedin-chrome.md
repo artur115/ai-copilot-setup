@@ -1,6 +1,6 @@
 # 11 · LinkedIn with Claude in Chrome
 
-Cloud sessions can't reach your browser, so this runs **on your Mac** with the Claude in Chrome extension (paid plans).
+Cloud sessions can't reach your browser, so this runs **on your own computer (Mac or Windows)** with the Claude in Chrome extension (paid plans).
 
 **By hand:** Chrome Web Store → "Claude in Chrome" → Add to Chrome → pin it (puzzle icon) → sign in. To revoke site access later: extension settings → Site permissions.
 

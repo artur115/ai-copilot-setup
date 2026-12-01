@@ -32,7 +32,7 @@ The script honours the `@page` size and margins in the HTML and writes a tagged 
 
 ## 4. Check it
 
-Run the `ats-resume-check` skill on the PDF if it is installed (`python3 ../ats-resume-check/scripts/check_resume.py <pdf>`). Fix every FIX line, rebuild, and check again. Then do the manual test: copy all text from the PDF into a plain note; it must read top to bottom in order.
+Run the `ats-resume-check` skill on the PDF if it is installed (`python3 ../ats-resume-check/scripts/check_resume.py <pdf>`; on Windows `py -3` instead of `python3`). Fix every FIX line, rebuild, and check again. Then do the manual test: copy all text from the PDF into a plain note; it must read top to bottom in order.
 
 ## 5. Tailor per job (optional)
 

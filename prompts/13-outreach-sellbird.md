@@ -16,7 +16,7 @@ domain and a Google Workspace mailbox (about $12 a year plus $7 a month), so you
 never lands in spam. An email verifier (optional, pay-as-you-go) lets more addresses count as
 "verified".
 
-Paste this into Claude Code on your Mac (not a cloud session: Sellbird keeps its data on your
+Paste this into Claude Code on your Mac (Windows: check Sellbird's README for Windows support first; not a cloud session: Sellbird keeps its data on your
 computer), in an empty folder:
 
 ```text
@@ -52,7 +52,8 @@ RULES
 
 DRY RUN
 - Preflight: python3.13 (if missing: brew install python@3.13 on an Apple-chip Mac; the python.org
-  macOS installer on an Intel Mac, see INSTALL.md "Intel Macs"), claude signed in, git.
+  macOS installer on an Intel Mac; winget install -e --id Python.Python.3.13 on Windows. Check
+  Sellbird's README for Windows support before installing it there), claude signed in, git.
 - Clone into ~/Documents/sellbird, then run its own setup: "set up Sellbird for me".
 - Find up to 25 companies hiring for my role → read their sites → find who decides (max 2 per
   company) → verify one address each → draft notes for the top 10 into the Outbox.

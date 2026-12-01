@@ -34,6 +34,6 @@ Runs read this first and add one dated line per new lesson. Never store password
 
 ## Environment
 - Runs often can't run git in the mounted folder (lock files, "Operation not permitted"): write files only; the
-  Mac's auto-sync commits and pushes.
+  computer's auto-sync commits and pushes.
 
 ## LinkedIn outreach
