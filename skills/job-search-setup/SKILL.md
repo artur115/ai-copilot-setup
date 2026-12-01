@@ -36,9 +36,9 @@ Create `SETUP-CHECKLIST.md` on first use if it doesn't exist:
 - [ ] 11 LinkedIn with Claude in Chrome
 - [ ] 12 Weekly routine
 - [ ] 13 Outreach with Sellbird (optional)
-- [ ] 15 Memory between sessions with claude-mem (on the Mac only, optional)
-- [ ] 16 Remote Control and long runs (on the Mac only, optional)
-- [ ] 17 Daily auto-apply (on the Mac only; job-autopilot skill)
+- [ ] 15 Memory between sessions with claude-mem (on the user's own computer only, optional)
+- [ ] 16 Remote Control and long runs (on the user's own computer only, optional)
+- [ ] 17 Daily auto-apply (on the user's own computer only; job-autopilot skill)
 ```
 
 On "what's next?", read the checklist and continue with the first unticked step that can run here (skip 15, 16 and 17 in a cloud session).
@@ -50,6 +50,6 @@ On "what's next?", read the checklist and continue with the first unticked step 
 - Don't write the user's email address or phone number into files or web requests unless they type it in the same message.
 - Don't send email, submit applications, buy anything or publish anything without the user's explicit OK for that action. Step 17 records that OK once, in the user's CLAUDE.md, for the scheduled runs.
 - claude-mem: never run the plain `npx claude-mem install`, which pre-selects a paid plan with a card-required trial. Use `--provider claude` with `CLAUDE_MEM_ONLINE_OPTIN=false` as in prompts/15, and let the user run it.
-- Cloud sessions can't reach the user's browser or local files. Steps that need them (Claude in Chrome, LinkedIn) run on the user's Mac.
+- Cloud sessions can't reach the user's browser or local files. Steps that need them (Claude in Chrome, LinkedIn) run on the user's own computer (Mac or Windows). On Windows, use the Windows column in INSTALL.md "Windows PCs" for every Mac-only command.
 - Prices change. Say the price is approximate and point to the official pricing page.
 - Never invent results or resume claims. Ask the user for numbers; if they can't back a claim, suggest softening it.

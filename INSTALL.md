@@ -1,25 +1,32 @@
-# Install AI co-pilot setup on your Mac
+# Install AI co-pilot setup on your Mac or Windows PC
 
 One prompt sets everything up. Claude does the installs. You do the sign-ins and clicks, so it never needs your passwords or keys.
 
 ## Before you start (5 minutes, your part)
 
-0. **Check which Mac you have.** Apple menu > **About This Mac**. "Chip: Apple M1" (M2, M3 and so on) means an **Apple-chip Mac**. "Processor: ... Intel" means an **Intel Mac**. Also note the **macOS** version: Claude Code needs **macOS 13 Ventura or newer**. Both kinds of Mac work; the install prompt checks this again and picks the right path (see [Intel Macs](#intel-macs) below).
+0. **Check your computer.**
+   - **Mac:** Apple menu > **About This Mac**. "Chip: Apple M1" (M2, M3 and so on) means an **Apple-chip Mac**; "Processor: ... Intel" means an **Intel Mac**. Claude Code needs **macOS 13 Ventura or newer**.
+   - **Windows:** **Settings > System > About**. Note the **Windows version** (Claude Code needs Windows 10 version 1809 or newer; Windows 11 is best) and the **System type** (x64 or ARM64).
+   - All of these work. The install prompt checks again and picks the right path (see [Intel Macs](#intel-macs) and [Windows PCs](#windows-pcs) below).
 1. Get **Claude Pro** or Max at [claude.com/pricing](https://claude.com/pricing). Claude Code is included.
-2. Install the Mac app from [claude.com/download](https://claude.com/download), drag it to Applications and sign in.
-3. Open **Terminal** and install Claude Code with the official installer from the [Claude Code docs](https://code.claude.com/docs). Then run `claude` once and sign in.
+2. Install the Claude desktop app from [claude.com/download](https://claude.com/download) and sign in. **Mac:** drag it to Applications. **Windows:** run the installer (on an ARM64 PC, pick the ARM64 one).
+3. Install Claude Code from the [Claude Code docs](https://code.claude.com/docs/en/setup).
+   - **Mac:** open **Terminal** and run the official installer.
+   - **Windows:** first install [Git for Windows](https://git-scm.com/downloads/win) (the desktop app's Code tab needs it), then open **PowerShell** (not as Administrator) and run `irm https://claude.ai/install.ps1 | iex`.
+   - Then run `claude` once and sign in.
 
 ## The install prompt
 
-Open Terminal, go to your home folder (`cd ~`), run `claude`, and paste this:
+Open **Terminal** (Mac) or **PowerShell** (Windows), go to your home folder (`cd ~`), run `claude`, and paste this:
 
 ```text
-Install the AI co-pilot setup from https://github.com/artur115/ai-copilot-setup on this Mac.
+Install the AI co-pilot setup from https://github.com/artur115/ai-copilot-setup on this computer
+(Mac or Windows).
 Read its README.md, INSTALL.md, SKILLS.md and prompts/ (01-18) first.
 
 RULES
 - Plan first: show every item below, approximate download size, and free disk space
-  (df -h ~). Wait for my "go".
+  (df -h ~ on a Mac, Get-PSDrive C on Windows). Wait for my "go".
 - Never ask me to paste a password, API key or token into chat. I sign in in the browser
   or the Claude app. Keys go into .env files or an environment's credential form.
 - Install nothing paid and sign up for nothing. If any installer asks for a card, a trial
@@ -27,11 +34,24 @@ RULES
 - Install CORE items after my "go". Ask before each OPTIONAL item.
 - Check each install with a version or list command. If something fails: one line on why,
   skip it, keep going.
-- /plugin lines are Claude Code slash commands. Run them as `claude plugin ...` in Terminal
+- /plugin lines are Claude Code slash commands. Run them as `claude plugin ...` in the terminal
   if that works here; otherwise give me the exact lines to type myself.
 
-0. CHECK THIS MAC FIRST, changing nothing. Run these and show me a table
-   (chip, macOS version, memory, free disk, Rosetta):
+0. CHECK THIS COMPUTER FIRST, changing nothing.
+   Windows (PowerShell, or $env:OS is Windows_NT): skip the Mac commands below. Run these
+   and show me a table (Windows version and build, chip, memory, free disk, winget, git):
+     (Get-CimInstance Win32_OperatingSystem) | Select-Object Caption, Version, BuildNumber
+     $env:PROCESSOR_ARCHITECTURE               # AMD64 = x64 PC, ARM64 = ARM PC
+     [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB)
+     Get-PSDrive C
+     winget --version; git --version
+   - Build lower than 17763 (older than Windows 10 version 1809): stop. Claude Code needs
+     Windows 10 1809 or newer. Tell me to run Windows Update; if this PC can't update, I use
+     Claude in the browser (claude.ai and claude.ai/code) instead of installing anything.
+   - Otherwise: PATH C (Windows). For every Mac-only step in this kit (caffeinate, cron,
+     Keychain, ~/.zprofile, Chrome's path), use the Windows version from INSTALL.md
+     "Windows PCs".
+   Mac: run these and show me a table (chip, macOS version, memory, free disk, Rosetta):
      uname -m                                  # arm64 = Apple chip, x86_64 = Intel
      sysctl -n machdep.cpu.brand_string        # "Apple M..." or "Intel(R) Core(TM) ..."
      sysctl -n sysctl.proc_translated          # 1 = Terminal runs under Rosetta; missing/0 = no
@@ -62,6 +82,16 @@ CORE
        - GitHub CLI, the macOS installer from cli.github.com             -> gh --version
      If I insist on Homebrew anyway, warn me about the above first (on Intel it installs
      to /usr/local).
+   PATH C, Windows PC (x64 or ARM64): winget, one package per command:
+       winget install -e --id Git.Git
+       winget install -e --id OpenJS.NodeJS.LTS
+       winget install -e --id Python.Python.3.13
+       winget install -e --id GitHub.cli
+     Close and reopen PowerShell, then: py -3.13 -m pip install --user pipx;
+     py -3.13 -m pipx ensurepath; reopen PowerShell once more. Check: git --version,
+     node -v, py -3.13 --version, pipx --version, gh --version. No winget? Give me the
+     official installers instead (git-scm.com, nodejs.org, python.org with "Add python.exe
+     to PATH" ticked, cli.github.com) and wait while I run each one.
 2. The kit's six skills (setup walkthrough, resume builder, ATS check, proof project, job autopilot setup and run):
      /plugin marketplace add artur115/ai-copilot-setup
      /plugin install job-search-kit@ai-copilot-setup
@@ -72,7 +102,8 @@ RECOMMENDED (ask me first)
    the command to run myself with --provider claude and CLAUDE_MEM_ONLINE_OPTIN=false, then
    verify, turn telemetry off, and run the two-session memory test.
 5. Remote Control and long runs: walk me through prompts/16 (desktop app setting,
-   spawn mode same-dir, caffeinate, the Battery setting, permission modes).
+   spawn mode same-dir, keeping the computer awake (caffeinate and the Battery setting on
+   a Mac, the sleep settings on Windows), permission modes).
 
 CODING SET (ask once for the whole set; these don't overlap)
 6. superpowers (the one coding method), ponytail (short code), agent-skills (/review and
@@ -94,7 +125,7 @@ MARKETING (optional, ask me first)
 
 FINISH WITH
 - A table: item | version | installed / already there / skipped / failed, with this
-  Mac's chip, macOS version and the path used (A or B) on top.
+  computer's OS, version and chip and the path used (A, B or C) on top.
 - "Your part", numbered: gh auth login; connectors in the Claude app (prompts/02);
   Claude in Chrome (prompts/11); Simplify (prompts/10); built-in skills to switch on.
 - Save this as SETUP-REPORT.md in my home folder.
@@ -119,6 +150,33 @@ Why: Homebrew still runs on Intel Macs with macOS 11 to 26, but only with "Tier 
 On macOS 12 or older, Claude Code doesn't install. Update macOS if Software Update offers it; otherwise use Claude in the browser (claude.ai, and cloud sessions at claude.ai/code), which needs nothing installed.
 
 If an Apple-chip Mac reports `x86_64`, Terminal is running under Rosetta: quit it, untick "Open using Rosetta" in Terminal's Get Info window, and reopen it before installing anything.
+
+## Windows PCs
+
+Everything in this kit works on **Windows 10 (version 1809 or newer) and Windows 11**, on x64 and ARM64 PCs. The install prompt detects Windows and uses PATH C. What's different:
+
+| | Mac | Windows |
+|---|---|---|
+| Where you type commands | Terminal | PowerShell (Windows Terminal) |
+| Install Claude Code | Official installer | [Git for Windows](https://git-scm.com/downloads/win), then `irm https://claude.ai/install.ps1 \| iex` in PowerShell, not as Administrator |
+| Node.js, Python, pipx, gh | Homebrew, or `.pkg` installers on Intel | `winget install -e --id ...` (Git.Git, OpenJS.NodeJS.LTS, Python.Python.3.13, GitHub.cli); pipx with `py -3.13 -m pip install --user pipx` |
+| Python command | `python3` | `py -3` (or `py -3.13`) |
+| Set a variable for one command | `NAME=value command` | `$env:NAME="value"; command` |
+| Home folder | `~` = `/Users/<you>` | `~` = `C:\Users\<you>` (works in PowerShell) |
+| Keep awake for long runs | `caffeinate -dims`, Battery setting | Settings > System > Power & battery > Screen, sleep & hibernate > never sleep when plugged in, or `powercfg /change standby-timeout-ac 0` |
+| Lid closed | Sleeps | Control Panel > Power Options > Choose what closing the lid does > Plugged in: **Do nothing** |
+| Job autopilot sync | cron | Task Scheduler (the `job-autopilot` skill gives the commands) |
+| Saved ATS passwords | macOS Keychain | A credential file encrypted for your Windows account only (PowerShell `Export-Clixml`) |
+| Chrome for PDF printing | `/Applications/Google Chrome.app/...` | `C:\Program Files\Google\Chrome\Application\chrome.exe` |
+
+Good to know:
+- **Git for Windows** is needed for the desktop app's Code tab. With it, Claude Code runs shell commands in Git Bash; without it, in PowerShell. Install it first.
+- **Both apps can keep the PC awake:** the Claude desktop app has a *Keep computer awake* setting under Settings > Desktop app > General. Scheduled tasks only run while the app is open and the PC is awake.
+- **OneDrive:** Windows often syncs `Documents` to OneDrive. If git reports locked files ("unable to unlink", "permission denied"), pause OneDrive sync, or keep your repos in `C:\Users\<you>\code` and tell Claude that path instead of `~/Documents`.
+- **Memory (claude-mem)** and **Remote Control** work on Windows; prompts 15 and 16 have Windows notes.
+- **WSL is optional.** You can run Claude Code inside WSL 2 (Ubuntu) and follow the Linux-style commands there, but this guide uses native Windows.
+
+Sources: [Claude Code setup](https://code.claude.com/docs/en/setup), [Claude Code desktop app](https://code.claude.com/docs/en/desktop), [desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks).
 
 ## Already installed the old `ai-job-search-setup` kit?
 

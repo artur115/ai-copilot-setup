@@ -1,6 +1,6 @@
 ---
 name: job-autopilot
-description: Use when a job seeker wants Claude to find and apply to jobs on its own every day (LinkedIn, Built In), with recruiter outreach and a tracking sheet, and needs it set up once on their Mac - says "apply to jobs for me every day", "set up auto-apply", "job autopilot", "schedule my job applications", or a scheduled apply run keeps stopping to ask questions, can't upload a resume, or reads outdated files.
+description: Use when a job seeker wants Claude to find and apply to jobs on its own every day (LinkedIn, Built In), with recruiter outreach and a tracking sheet, and needs it set up once on their Mac or Windows PC - says "apply to jobs for me every day", "set up auto-apply", "job autopilot", "schedule my job applications", or a scheduled apply run keeps stopping to ask questions, can't upload a resume, or reads outdated files.
 ---
 
 # Job autopilot
@@ -11,14 +11,17 @@ the user questions **once**, during setup. Scheduled runs never ask anything: no
 
 **Nothing is ever copied by hand.** The run itself is the `job-autopilot-run` skill (updated with the plugin); the
 user's choices live in `applications/SETTINGS.md` (synced by git). The scheduled task's prompt is one line that never
-changes, and a cron job on the Mac pulls repo changes and plugin updates on its own.
+changes, and a cron job (Mac) or Task Scheduler task (Windows) pulls repo changes and plugin updates on its own.
 
 The user may not be technical. Use plain words, one step at a time, and do every part you can yourself.
 
 ## Before you start
 
-1. **This runs in Claude Code on the user's Mac** (desktop app, Local environment, or `claude` in Terminal),
-   because the scheduled runs use the user's Chrome, files and Keychain. In a cloud session, stop and say so.
+1. **This runs in Claude Code on the user's own computer, Mac or Windows** (desktop app, Local environment, or
+   `claude` in Terminal / PowerShell), because the scheduled runs use the user's Chrome, files and saved passwords
+   (macOS Keychain; on Windows, an encrypted credential file). In a cloud session, stop and say so. On Windows,
+   `~/Documents` is `C:\Users\<you>\Documents`; if git hits locked files there (OneDrive sync), use `~/code` instead
+   and say so in SETTINGS.md.
 2. **Prerequisites** (from the `job-search-setup` skill; run those steps first if missing):
    - a private GitHub repo for the job search (`job-search`), cloned to `~/Documents/job-search` (use `git clone`,
      not a ZIP download: a ZIP has no git history and can't sync);
@@ -69,7 +72,7 @@ Write only what the user chose in round 6 of the questions, dated, for example:
 ```
 - Job applications: you may submit them without asking (<name>'s OK, <date>) when the role matches applications/SETTINGS.md.
 - Application forms and ATS accounts may use the email and phone in applications/PROFILE.md; nowhere else.
-- ATS accounts: may be created. Prefer Sign in with Google/LinkedIn; otherwise a random password saved only in the macOS Keychain.
+- ATS accounts: may be created. Prefer Sign in with Google/LinkedIn; otherwise a random password saved only in the macOS Keychain (Windows: an encrypted credential file under ~/.job-search-creds).
 - LinkedIn: may send connection requests and messages, written by Claude from the resume, to the recruiter or hiring manager of a job applied to, within the job-autopilot-run limits. Send them; don't hold them for review. No InMail, nothing paid.
 - Recruiter emails stay Gmail drafts, never sent.
 ```
@@ -80,12 +83,12 @@ Have the user do each item, then check it yourself where you can:
 - [ ] Claude connectors on: **Gmail**, **Google Drive**, **Google Sheets** (claude.ai → Settings → Connectors). Check: list Gmail drafts, read the sheet.
 - [ ] **Claude in Chrome** extension installed, pinned and signed in (Chrome Web Store → "Claude in Chrome").
 - [ ] In that Chrome, signed in to **LinkedIn**, **Built In** (builtin.com, free account) and **Gmail**.
-- [ ] If more than one Chrome is connected, pick one now (it must be the Chrome on the Mac that will run the task).
-- [ ] Mac stays awake at run times: plugged in; System Settings → Battery → Options → "Prevent automatic sleeping when the display is off". The Claude app must be open.
+- [ ] If more than one Chrome is connected, pick one now (it must be the Chrome on the computer that will run the task).
+- [ ] Computer stays awake at run times, plugged in, with the Claude app open. Mac: System Settings → Battery → Options → "Prevent automatic sleeping when the display is off". Windows: Settings → System → Power & battery → never sleep when plugged in, and lid set to "Do nothing" (prompts/16). Both: the app's Settings → Desktop app → General → Keep computer awake.
 
 ### Step 8: auto-sync (repo and plugin)
-Scheduled runs often can't run git themselves (lock files, "Operation not permitted"), so the Mac syncs on its own.
-With the user's OK, run (it replaces any earlier job-search cron lines):
+Scheduled runs often can't run git themselves (lock files, "Operation not permitted"), so the computer syncs on its own.
+**Mac:** with the user's OK, run (it replaces any earlier job-search cron lines):
 ```bash
 git config --global url."https://github.com/".insteadOf git@github.com:
 (crontab -l 2>/dev/null | grep -v 'job-search\|job-search-kit'
@@ -96,6 +99,34 @@ The first line makes plugin updates use HTTPS (an update over SSH fails on Macs 
 `claude plugin update` says the plugin isn't installed, run `claude plugin install job-search-kit@ai-copilot-setup` once.
 Check it after 30 minutes with `git -C ~/Documents/job-search log -1`. If nothing synced, macOS blocked cron from
 Documents: System Settings → Privacy & Security → Full Disk Access → + → `/usr/sbin/cron`.
+**Windows:** with the user's OK, run this in PowerShell (not as Administrator). It writes two small scripts and
+registers two Task Scheduler tasks for the current user; `-Force` replaces earlier ones:
+```powershell
+git config --global url."https://github.com/".insteadOf git@github.com:
+Set-Content "$HOME\job-search-sync.ps1" @'
+Set-Location "$HOME\Documents\job-search"
+git add -A
+git commit -qm "Auto-sync"
+git pull -q --no-edit -X theirs
+git push -q
+'@
+Set-Content "$HOME\job-search-kit-update.ps1" @'
+claude plugin marketplace update ai-copilot-setup
+claude plugin update job-search-kit@ai-copilot-setup
+'@
+$ps = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File"
+Register-ScheduledTask -TaskName "job-search sync" -Force `
+  -Action (New-ScheduledTaskAction -Execute powershell.exe -Argument "$ps `"$HOME\job-search-sync.ps1`"") `
+  -Trigger (New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 30))
+Register-ScheduledTask -TaskName "job-search-kit update" -Force `
+  -Action (New-ScheduledTaskAction -Execute powershell.exe -Argument "$ps `"$HOME\job-search-kit-update.ps1`"") `
+  -Trigger (New-ScheduledTaskTrigger -Daily -At 6:07am)
+```
+If the repo isn't in `Documents`, change the `Set-Location` path. Check after 30 minutes with
+`git -C ~/Documents/job-search log -1` and `Get-ScheduledTask "job-search*" | Get-ScheduledTaskInfo` (LastTaskResult 0
+means it worked). If `claude` isn't found by the task, put its full path from `(Get-Command claude).Source` in the
+update script.
+
 The repo must be private (it holds contact details and form answers).
 
 ### Step 9: the scheduled task
@@ -106,8 +137,8 @@ The repo must be private (it holds contact details and form answers).
   Rule changes reach the task through the plugin update; the user's own changes go in `applications/SETTINGS.md`.
 - If you have a tool that creates scheduled tasks, use it. Otherwise give the user the clicks: Claude app → Scheduled
   (or Routines) → New task → paste the prompt → set folder, times and permission mode → Save.
-- On a second Mac: clone the repo there too, then add a task at different times (the routine handles two Macs).
-- The prompt never needs changing. (A task bound to a Mac can only be edited on that Mac, so keep everything else in files.)
+- On a second computer (Mac or Windows): clone the repo there too, then add a task at different times (the routine handles two computers).
+- The prompt never needs changing. (A task bound to a computer can only be edited on that computer, so keep everything else in files.)
 
 ### Cloud sessions
 If the user also works on their job search in Claude cloud sessions (prep, screening links), their cloud environment needs
@@ -117,7 +148,8 @@ with environment tools, propose them yourself; otherwise point the user to promp
 
 ### Step 10: the first run
 Run it now while the user watches. Every site or tool approval they click "Always allow" on now won't stop later
-runs: linkedin.com, builtin.com, greenhouse.io, lever.co, ashbyhq.com, myworkdayjobs.com, Gmail, Sheets, Keychain.
+runs: linkedin.com, builtin.com, greenhouse.io, lever.co, ashbyhq.com, myworkdayjobs.com, Gmail, Sheets, Keychain (Windows: the credential-file
+commands).
 Afterwards check: new sheet rows have direct job links, specific reasons and real dates; a report exists in
 `applications/daily/`; nothing was claimed that isn't on the resume. Fix the routine if not, then tell the user
 in 5 lines what it did and when it runs next. To send the runs new job links later, the user pastes them into
@@ -129,7 +161,7 @@ in 5 lines what it did and when it runs next. To send the runs new job links lat
 |---|---|---|
 | Run stops to ask "which browser?" or for a phone number | Questions not answered at setup, or the run read an old copy of the files | Answer everything in setup; auto-sync (step 8); the routine checks PROFILE.md first |
 | Run says it has no access to the repo | Prompt told it to use GitHub online | The routine reads the local clone only |
-| User keeps re-pasting the prompt after every change | Long prompt stored in the task | One-line prompt; rules in the plugin, choices in SETTINGS.md, cron sync |
+| User keeps re-pasting the prompt after every change | Long prompt stored in the task | One-line prompt; rules in the plugin, choices in SETTINGS.md, cron / Task Scheduler sync |
 | `claude plugin update` fails with "Host key verification failed" | Update cloned over SSH | `git config --global url."https://github.com/".insteadOf git@github.com:` |
 | "Not a git repository" | Repo was downloaded as ZIP | Delete it, `git clone` |
 | Resume upload refused | Run tried a path it isn't allowed to read | Stage the file first (playbook) |

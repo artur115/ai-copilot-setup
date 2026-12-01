@@ -7,7 +7,7 @@ I'm job-searching and want to set up an AI-assisted workflow like the one in
 https://github.com/artur115/ai-copilot-setup. I'm a beginner on a MacBook.
 
 Read that repo's README.md, SKILLS.md and the files in prompts/ (01 to 17; 13, 15 and 16
-are optional, and 15, 16 and 17 run only in Claude Code on my Mac).
+are optional, and 15, 16 and 17 run only in Claude Code on my own computer, Mac or Windows).
 Then walk me through them one step at a time:
 - Before each step, tell me in two sentences what it gives me and what it costs.
 - Do the parts you can do yourself. For parts I must do (sign-ups, payments,

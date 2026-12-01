@@ -9,7 +9,7 @@ description: Checks a resume PDF for problems that break applicant tracking syst
 
 ```bash
 pip install pypdf          # once
-python3 scripts/check_resume.py path/to/resume.pdf
+python3 scripts/check_resume.py path/to/resume.pdf   # Windows: py -3 scripts/check_resume.py ...
 ```
 
 The script prints the page count, every font with its type and whether it's embedded, the number of words it can extract, the first lines as a parser would read them, the clickable links, and a list of fixes. Exit code 0 means no problems were found.

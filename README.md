@@ -1,6 +1,6 @@
 # AI co-pilot setup
 
-Set up a MacBook with Claude as your AI co-pilot: it remembers your work between sessions, runs long tasks you can steer from your phone, and helps you run a job search from start to finish. This is how I set mine up, written so a friend can repeat it. You get one install prompt, copy-paste prompts for every step, a list of every skill and plugin I use (with the GitHub repo each came from), six small skills of my own, a curated marketing kit, and the design sites I use for web and app ideas.
+Set up a MacBook or Windows PC with Claude as your AI co-pilot: it remembers your work between sessions, runs long tasks you can steer from your phone, and helps you run a job search from start to finish. This is how I set mine up, written so a friend can repeat it. You get one install prompt, copy-paste prompts for every step, a list of every skill and plugin I use (with the GitHub repo each came from), six small skills of my own, a curated marketing kit, and the design sites I use for web and app ideas.
 
 *Formerly `ai-job-search-setup`. Old links redirect here.*
 
@@ -8,16 +8,16 @@ Set up a MacBook with Claude as your AI co-pilot: it remembers your work between
 
 | You get | What that means day to day |
 |---|---|
-| **A co-pilot on your Mac** | Ask in plain English; Claude plans, edits files and asks before risky steps |
+| **A co-pilot on your computer** | Ask in plain English; Claude plans, edits files and asks before risky steps |
 | **Memory between sessions** | Close Claude tonight; tomorrow it already knows what you did ([claude-mem](prompts/15-memory-claude-mem.md)) |
-| **Remote Control** | Start and steer sessions on your Mac from your phone ([prompt 16](prompts/16-remote-control-always-on.md)) |
+| **Remote Control** | Start and steer sessions on your Mac or PC from your phone ([prompt 16](prompts/16-remote-control-always-on.md)) |
 | **Skills and plugins** | Tested recipes for resumes, test-first coding, app releases and more ([SKILLS.md](SKILLS.md)) |
 | **A job-search toolkit** | Website, booking page, ATS-safe resume, proof projects, faster applications |
 | **A marketing kit** | 56 marketing skills, one per job, that read one shared brand profile ([prompt 18](prompts/18-marketing-kit.md)) |
 
 ## Install
 
-Paste one prompt into Claude Code on your Mac: **[INSTALL.md](INSTALL.md)**. It works on Apple-chip and Intel Macs: it checks your chip first and skips Homebrew on Intel ([why](INSTALL.md#intel-macs)). It installs the tools, the kit, memory (optional) and Remote Control (optional), checks every step, and ends with a short list of what only you can do.
+Paste one prompt into Claude Code on your Mac or Windows PC: **[INSTALL.md](INSTALL.md)**. It works on Apple-chip and Intel Macs and on Windows 10/11 PCs: it checks your computer first and picks the right install path ([Intel Macs](INSTALL.md#intel-macs), [Windows PCs](INSTALL.md#windows-pcs)). It installs the tools, the kit, memory (optional) and Remote Control (optional), checks every step, and ends with a short list of what only you can do.
 
 What the setup produced for me:
 
@@ -31,7 +31,7 @@ What the setup produced for me:
 
 ## Job search: start here
 
-1. Get **Claude Pro** ($20/month, or $17/month billed yearly; see [claude.com/pricing](https://claude.com/pricing)) and install the Mac app from [claude.com/download](https://claude.com/download).
+1. Get **Claude Pro** ($20/month, or $17/month billed yearly; see [claude.com/pricing](https://claude.com/pricing)) and install the desktop app (Mac or Windows) from [claude.com/download](https://claude.com/download).
 2. Open **Claude Code** in the app and start a cloud session.
 3. Paste [`prompts/00-start-here.md`](prompts/00-start-here.md). Claude reads the rest of this repo and walks you through it, one step at a time.
 
@@ -54,9 +54,9 @@ Prefer to drive it yourself? Run the prompts in order:
 | 12 | [Weekly routine](prompts/12-weekly-routine.md) | A small loop you repeat every week |
 | 13 | [Outreach with Sellbird](prompts/13-outreach-sellbird.md) (optional) | Short, personal notes to hiring managers at companies hiring for your role, each approved by you |
 | 14 | [New laptop: install everything](prompts/14-new-laptop-all-in-one.md) | One prompt that installs the tools, skills and plugins from this guide on a fresh Mac |
-| 15 | [Memory with claude-mem](prompts/15-memory-claude-mem.md) (on your Mac) | Claude remembers your work between sessions, stored locally |
-| 16 | [Remote Control and long runs](prompts/16-remote-control-always-on.md) (on your Mac) | Steer Mac sessions from your phone; the Mac stays awake |
-| 17 | [Daily auto-apply](prompts/17-daily-auto-apply.md) (on your Mac) | Claude applies to matching jobs on its own twice a day or more, contacts recruiters and keeps your tracker sheet up to date |
+| 15 | [Memory with claude-mem](prompts/15-memory-claude-mem.md) (on your computer) | Claude remembers your work between sessions, stored locally |
+| 16 | [Remote Control and long runs](prompts/16-remote-control-always-on.md) (on your computer) | Steer sessions on your computer from your phone; it stays awake |
+| 17 | [Daily auto-apply](prompts/17-daily-auto-apply.md) (on your computer) | Claude applies to matching jobs on its own twice a day or more, contacts recruiters and keeps your tracker sheet up to date |
 | 18 | [Marketing kit](prompts/18-marketing-kit.md) (optional) | One brand profile, then social, creators, launches, email and ads, one skill per job |
 
 ## Install my six skills
@@ -114,7 +114,7 @@ See [DESIGN-RESOURCES.md](DESIGN-RESOURCES.md): the galleries I use to pick a la
 
 ## Ground rules
 
-- **Keep secrets out of memory.** claude-mem stores what Claude sees in plain text on your Mac. Wrap private text in `<private>…</private>` and never ask Claude to print `.env` files.
+- **Keep secrets out of memory.** claude-mem stores what Claude sees in plain text on your computer. Wrap private text in `<private>…</private>` and never ask Claude to print `.env` files.
 - **Never paste API keys into chat.** Use the secure credential form in the environment settings.
 - **Review before you submit.** Autofill and AI drafts save time; you still read every field.
 - **Keep claims provable.** If a number is on your resume, link a project or write-up that shows the method.
